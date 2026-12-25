@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIYOTAKA TOOLS⁷</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d18;
+color:white;
+text-align:center;
+}
+header{
+padding:30px 15px;
+background:#101b32;
+border-bottom:2px solid #168cff;
+}
+h1{color:#168cff}
+h2{font-size:20px}
+p{color:#b8c5d9}
+.container{padding:20px}
+.tool{
+background:#111d32;
+padding:20px;
+margin:15px 0;
+border:1px solid #1b70c5;
+border-radius:12px;
+}
+button{
+background:#087be5;
+color:white;
+border:0;
+padding:12px 20px;
+border-radius:8px;
+font-weight:bold;
+}
+input,textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:7px;
+border:1px solid #168cff;
+background:#080d18;
+color:white;
+}
+footer{padding:25px;color:#8192a9}
+</style>
+</head>
+<body>
+
+<header>
+<h1>KIYOTAKA TOOLS⁷</h1>
+<p>BY KIYOTAKA TECH</p>
+<p>TON CENTRE D'OUTILS NUMÉRIQUES</p>
+</header>
+
+<div class="container">
+
+<div class="tool">
+<h2>🧮 Calculatrice</h2>
+<input id="calc" placeholder="Exemple : 25+25">
+<button onclick="calculer()">Calculer</button>
+<p id="resultat"></p>
+</div>
+
+<div class="tool">
+<h2>🔐 Générateur de mot de passe</h2>
+<button onclick="generer()">Générer</button>
+<input id="pass" readonly placeholder="Ton mot de passe">
+</div>
+
+<div class="tool">
+<h2>📝 Convertisseur de texte</h2>
+<textarea id="texte" placeholder="Écris ton texte ici"></textarea>
+<button onclick="convertir()">MAJUSCULES</button>
+<p id="conversion"></p>
+</div>
+
+<div class="tool">
+<h2>👨‍💻 À propos</h2>
+<p>KIYOTAKA TOOLS est un projet numérique créé pour proposer des outils pratiques et gratuits.</p>
+<p>Développeur : KIYOTAKA TECH</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 KIYOTAKA TECH — Tous droits réservés.
+</footer>
+
+<script>
+function calculer(){
+try{
+let x=document.getElementById("calc").value;
+if(!/^[0-9+\-*/(). ]+$/.test(x)) throw Error();
+document.getElementById("resultat").textContent="Résultat : "+Function("return ("+x+")")();
+}catch(e){
+document.getElementById("resultat").textContent="Expression invalide";
+}
+}
+function generer(){
+let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
+let p="";
+for(let i=0;i<16;i++){
+p+=chars[Math.floor(Math.random()*chars.length)];
+}
+document.getElementById("pass").value=p;
+}
+function convertir(){
+document.getElementById("conversion").textContent=
+document.getElementById("texte").value.toUpperCase();
+}
+</script>
+
+</body>
+</html>
